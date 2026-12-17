@@ -1,0 +1,15 @@
+# Signing credentials and local secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+signing.pass
+.env
+.env.*
+
+# Android signature sidecars and build/cache output
+*.idsig
+__pycache__/
+*.py[cod]
+**/build/
+.DS_Store
