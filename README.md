@@ -1,29 +1,31 @@
-# SFC26 2.3.0 — candidata semanal (reconstrução)
+# SFC26 — versão atual 2.3.1
 
-Este repositório arquiva a candidata Android 2.3.0, o conteúdo reconstruído disponível e os materiais específicos desta versão.
+## Baixar
 
-> **Origem do código:** não foi localizado o projeto Android Studio/Gradle original. A árvore em `.scratch-decode/` é uma reconstrução Apktool/decompilada a partir de APKs (inclui Smali, não fontes Java/Kotlin originais). Ela não é o projeto original e não deve ser apresentada como fonte Android integral ou build reproduzível.
+**[Baixar a versão atual da APK](dist/SFC26-latest.apk)** — este caminho aponta para a versão mais recente publicada neste repositório.
 
-## APK
+- [APK versionada SFC26 2.3.1](dist/SFC26-2.3.1-mobile-fullscreen-candidate.apk)
+- [Snapshot da reconstrução 2.3.1 (ZIP)](snapshots/SFC26-2.3.1-candidate-reconstruction-snapshot.zip)
 
-- Arquivo: [`dist/SFC26-2.3.0-weekly-candidate-new-key-clean-install.apk`](dist/SFC26-2.3.0-weekly-candidate-new-key-clean-install.apk)
-- Versão: `2.3.0` (`versionCode 21`), pacote `br.com.sfc26.melhorado`
-- SHA-256: `892a757adbf8baa0ff0324d3ca76c4af7281def775972f298e63d6388819d596`
-- Esta candidata foi assinada com uma chave nova e serve para **instalação limpa**, não para atualizar por cima uma instalação assinada com a chave anterior.
+A APK atual é a candidata mobile fullscreen `2.3.1`, `versionCode 22`, pacote `br.com.sfc26.melhorado`. SHA-256: `d5871409b8867bacbb2c3a7b433343c65477090cd6c09d9b913f6b138bdcfe85`.
 
-A keystore, senha, arquivos `.idsig` e outros segredos não estão incluídos. Para assinar builds futuros, a chave correspondente precisa ser gerenciada separadamente e com segurança.
+## Atualizar a instalação
 
-## Conteúdo
+A APK 2.3.1 tem o **mesmo certificado de assinatura** da 2.3.0 e um `versionCode` maior (22, contra 21). Portanto, a 2.3.1 pode ser instalada por cima da 2.3.0 pelo Android, sem remover a instalação anterior. O certificado SHA-256 compartilhado é `62a87fe273e7d7c7c0336bdd17de7b28e040203dbe1cfd2ccf3cf62090e860b8`.
 
-- `.scratch-decode/v2.3.0-weekly-candidate/`: árvore Apktool reconstruída da candidata 2.3.0: manifesto, configuração Apktool, assets (incluindo `assets/index.html`), recursos e Smali.
-- `.scratch-decode/v2.2.4-qa12/`: base Apktool usada pelo script para aplicar o ciclo semanal da 2.3.0; também é reconstruída/decompilada.
-- `integration/apply_2_3_0_weekly_cycle.py`: script que aplica o patch do calendário semanal, treino e contraplanejamento à base 2.2.4 QA12 e define a versão 2.3.0.
-- `integration/test_2_3_0_weekly_cycle_playwright.py`: teste de fluxo e layout da versão candidata.
-- `audio/`: cópias dos quatro arquivos de áudio usados pelo jogo.
-- `dist/`: APK candidata selecionada.
+A 2.3.0 continua guardada em `dist/` como versão histórica. Em futuras atualizações, o caminho `dist/SFC26-latest.apk` será substituído pela APK nova e as APKs versionadas anteriores continuarão arquivadas.
 
-Os assets da árvore incluem os avisos de terceiros presentes na reconstrução. O pacote não contém builds intermediários, APKs de outras versões, keystores ou arquivos de senha.
+## Conteúdo e origem
 
-## Sobre a reconstrução
+- `dist/SFC26-latest.apk`: atalho estável para baixar a versão atual.
+- `dist/SFC26-2.3.1-mobile-fullscreen-candidate.apk`: APK versionada 2.3.1.
+- `snapshots/SFC26-2.3.1-candidate-reconstruction-snapshot.zip`: snapshot específico da 2.3.1, com APK, árvore reconstruída, scripts de integração/teste e imagens de prévia.
+- `.scratch-decode/v2.3.0-weekly-candidate/`: reconstrução Apktool da APK 2.3.0.
+- `.scratch-decode/v2.2.4-qa12/`: base reconstruída usada para aplicar o ciclo semanal 2.3.0.
+- `integration/`: script de integração e teste Playwright da versão 2.3.0.
+- `audio/`: quatro arquivos de áudio usados pelo jogo.
+- `SHA256SUMS`: hashes SHA-256 dos arquivos publicados.
 
-O script de integração e o teste registram parte do processo e dos comportamentos da candidata. A versão publicada da APK foi validada com assinatura Android; o teste Playwright disponível exercita a carreira semanal, as três sessões de treino, a recuperação, a data da partida e o encaixe em landscape. Não foi encontrado um relatório final de QA 2.3.0.
+A 2.3.1 reúne calendário semanal, treino e recuperação, adaptação tática da IA e layout mobile em landscape. O snapshot foi decodificado de APK com Apktool; **não é o projeto Android Studio/Gradle original** e não contém as fontes Java/Kotlin originais nem garante uma compilação reproduzível.
+
+Nenhuma keystore, senha ou outro segredo está incluído no repositório. A APK 2.2.4 anterior usava outra assinatura; a compatibilidade de atualização confirmada aqui é da 2.3.0 para a 2.3.1.
